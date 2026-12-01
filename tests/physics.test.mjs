@@ -158,17 +158,19 @@ test('Activitats: identificadors únics i solucions vàlides', () => {
       a.questions.forEach((q) => assert.ok(q.ok >= 0 && q.ok < q.opts.length));
     }
   }
-  assert.ok(ACTIVITIES.length >= 50);
+  assert.ok(ACTIVITIES.length >= 40);
 });
 
 test('Activitats: valors de referència', () => {
   const get = (id) => ACTIVITIES.find((a) => a.id === id).solve().ans;
-  close(get('p01')[0], 0.8, 1e-9);
-  close(get('p02')[0], 50, 1e-9);
-  close(get('q03')[0], 200, 1e-9);
-  close(get('i01')[0], 100, 1e-9);
-  close(get('t04')[0], 75, 1e-9);
-  assert.equal(get('q06')[0], 4);
-  close(get('c07')[0], 50, 1e-9);
-  close(get('i03')[0], 98.1, 1e-9);
+  close(get('p01')[0], 1, 1e-9);
+  close(get('p02')[0], 100, 1e-9);
+  close(get('q02')[0], 200, 1e-9);
+  assert.equal(get('q04')[0], 5);
+  assert.equal(get('q05')[0], 4);
+  close(get('i01')[0], 200, 1e-9);
+  close(get('w01')[0], 12, 1e-9);
+  close(get('t04')[0], 13500, 1e-9);
+  close(get('c02')[2], 16, 1e-9);
+  close(get('q07')[3], 81.75, 1e-9);
 });

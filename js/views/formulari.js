@@ -12,7 +12,7 @@ const FIGS = {
   work: '<svg viewBox="0 0 160 90"><line x1="10" y1="80" x2="150" y2="80" stroke="var(--ground)" stroke-width="3"/><rect x="20" y="52" width="26" height="26" fill="var(--c-load)"/><line x1="50" y1="65" x2="90" y2="65" stroke="var(--c-effort)" stroke-width="3"/><path d="M86 59 L96 65 L86 71Z" fill="var(--c-effort)"/><g stroke="var(--c-dist)" stroke-width="1.3"><line x1="33" y1="40" x2="120" y2="40"/><line x1="33" y1="35" x2="33" y2="45"/><line x1="120" y1="35" x2="120" y2="45"/></g><text x="72" y="33" font-size="11" fill="var(--c-dist)" font-family="var(--mono)">d</text></svg>',
 };
 
-const SYM = { eta: 'η', Wu: 'W útil', Wf: 'W fet', a: 'α', AM: 'AM', dF: 'dF', dR: 'dR', cent: '100' };
+const SYM = { eta: 'η', Wu: 'Wu', Wf: 'Wc', a: 'α', AM: 'AM', dF: 'dF', dR: 'dR', cent: '100', dos: '2', d1: 'd₁', d2: 'd₂', Pw: 'P', lm: 'l', lr: 'l' };
 const sym = (k) => SYM[k] || k;
 
 export function formulariView(main) {
@@ -36,7 +36,7 @@ function card(f) {
   const sel = h('select', { 'aria-label': 'Variable a calcular', onchange: (e) => { unknown = e.target.value; build(); } },
     editable.map((k) => h('option', { value: k }, `${sym(k)} — ${f.vars[k][0]}`)));
 
-  const defaults = { P: 196.2, m: 20, F: 25, dF: 2, R: 100, dR: 0.5, AM: 4, n: 4, s: 6, h: 1, L: 5, W: 100, d: 1, eta: 80, Wu: 100, Wf: 125, a: 30 };
+  const defaults = { P: 196.2, m: 20, F: 25, dF: 2, R: 100, dR: 0.5, AM: 4, i: 4, n: 2, s: 6, h: 1, L: 5, lr: 5, lm: 0.4, r: 0.1, d1: 24, d2: 3, W: 100, Pw: 40, t: 15, d: 1, eta: 80, Wu: 100, Wf: 125, a: 30 };
 
   function build() {
     inputsBox.replaceChildren();

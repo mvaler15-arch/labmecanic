@@ -83,7 +83,7 @@ function heroFig() {
 }
 
 const TILES = [
-  ['#/activitats', 'flask', 'Activitats', '51 problemes i reptes autocorregibles'],
+  ['#/activitats', 'flask', 'Activitats', 'Problemes autocorregibles de tres nivells'],
   ['#/demostracions', 'presentation', 'Demostracions', 'Escenes guiades per a la pissarra digital'],
   ['#/formulari', 'sigma', 'Formulari', 'Fórmules amb calculadora interactiva'],
   ['#/progres', 'chart', 'El meu progrés', 'Què has explorat i què cal repassar'],

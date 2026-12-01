@@ -160,7 +160,7 @@ function card(a, num, onChange) {
     const checkBtn = h('button', { class: 'btn primary small', onclick: check }, 'Comprova');
     const summary = h('div', { class: 'act-summary', 'aria-live': 'polite' });
     body.append(h('div', { class: 'act-fields' }, fields.map((f) => f.el)), h('div', { class: 'row act-actions' }, checkBtn, solBtn), summary, solBox,
-      h('p', { class: 'act-note' }, 'Fes servir g = 9,81 m/s². Pots escriure decimals amb coma o amb punt.'));
+      h('p', { class: 'act-note' }, `${a.fig ? '' : 'Consell: abans de calcular, fes un esquema amb les dades i la incògnita. '}Fes servir g = 9,81 m/s². Pots escriure decimals amb coma o amb punt.`));
 
     function check() {
       let allOk = true;

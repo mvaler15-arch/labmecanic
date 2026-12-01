@@ -128,7 +128,26 @@ export function inclineFig({ sin = 0.3, L, h, angle, R, F, extra }) {
   return s + '</svg>';
 }
 
+/** Torn: cilindre de radi r, maneta de longitud l, corda amb la galleda. */
+export function windlassFig({ r, l, R, F }) {
+  const cx = 150, cy = 64, rad = 26, L = 120;
+  let s = `<svg viewBox="0 0 420 210" role="img" aria-label="Esquema del torn">`;
+  s += `<path d="M${cx - 34} 200 L${cx} ${cy} L${cx + 34} 200" fill="none" stroke="var(--c-struct)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<line x1="0" y1="200" x2="420" y2="200" stroke="var(--ground)" stroke-width="2.5"/>`;
+  s += `<line x1="${cx - rad}" y1="${cy}" x2="${cx - rad}" y2="150" stroke="${C.rope}" stroke-width="2.5"/>`;
+  s += `<path d="M${cx - rad - 16} 150 h32 l-4 28 h-24 Z" fill="${C.load}"/>` + T(cx - rad - 22, 170, R, C.load, 'end');
+  s += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="var(--surface)" stroke="${C.st}" stroke-width="3"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + L}" y2="${cy}" stroke="${C.st}" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<line x1="${cx + L}" y1="${cy}" x2="${cx + L}" y2="${cy + 22}" stroke="${C.st}" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${C.st}"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx - rad * 0.71}" y2="${cy - rad * 0.71}" stroke="${C.dist}" stroke-width="1.8"/>` + T(cx - 30, cy - 30, r, C.dist, 'end', 12);
+  s += dim(cx, cx + L, cy - 18, l);
+  s += arrow(cx + L + 16, cy - 10, cx + L + 16, cy + 40, C.eff) + T(cx + L + 26, cy + 30, F, C.eff, 'start');
+  return s + '</svg>';
+}
+
 export function renderFigure(fig) {
+  if (fig?.type === 'windlass') return windlassFig(fig);
   if (!fig) return '';
   if (fig.type === 'lever') return leverFig(fig);
   if (fig.type === 'pulley') return pulleyFig(fig);
