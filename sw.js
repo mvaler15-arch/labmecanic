@@ -1,9 +1,9 @@
 /* Service worker de LabMecànic: funcionament sense connexió.
- * Estratègia: precache de tots els fitxers en instal·lar; «stale-while-revalidate»
- * per a les peticions del mateix origen. Una versió nova (VERSION) esborra les cachés antigues.
+ * Estratègia: precache de tots els fitxers en instal·lar; «primer la xarxa» per a les
+ * peticions del mateix origen (amb la còpia desada si no hi ha connexió). Una versió nova (VERSION) esborra les cachés antigues.
  * La llista es regenera amb: node tools/build-sw.mjs
  */
-const VERSION = '64715c2b6e';
+const VERSION = '992b1aba3e';
 const CACHE = `labmecanic-${VERSION}`;
 const ASSETS = [
   "./",
@@ -27,6 +27,7 @@ const ASSETS = [
   "./js/ui/controls.js",
   "./js/ui/dom.js",
   "./js/ui/draw.js",
+  "./js/ui/figures.js",
   "./js/views/activities.js",
   "./js/views/common.js",
   "./js/views/demos.js",
@@ -54,14 +55,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Primer la xarxa (sempre la versió més nova); si no hi ha connexió, la còpia desada.
   e.respondWith(
-    caches.open(CACHE).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      const network = fetch(req).then((res) => {
-        if (res && res.ok) cache.put(req, res.clone());
-        return res;
-      }).catch(() => cached || cache.match('./index.html'));
-      return cached || network;
-    }),
+    caches.open(CACHE).then((cache) =>
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; })
+        .catch(async () => (await cache.match(req, { ignoreSearch: true })) || cache.match('./index.html'))),
   );
 });

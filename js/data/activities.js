@@ -33,7 +33,8 @@ export const ACTIVITIES = [
   // =============================================================== PALANQUES
   {
     id: 'p01', topic: 'palanques', level: 1, title: 'El balancí',
-    text: 'Una nena de <b>30 kg</b> seu a <b>2 m</b> del centre d\'un balancí. A quina distància del centre s\'ha d\'asseure el seu pare, de <b>75 kg</b>, perquè el balancí quedi en equilibri?',
+    fig: { type: 'lever', fulcrum: 0.5, names: { fulcrum: 'Centre' }, loads: [{ x: 0.1, label: '30 kg' }, { x: 0.76, label: '75 kg' }], dims: [{ from: 0.1, to: 0.5, label: '2 m' }, { from: 0.5, to: 0.76, label: 'd = ?' }] },
+    text: 'Una nena de <b>30 kg</b> seu a <b>2 m</b> del centre d\'un balancí. A quina distància del centre s\'ha d\'asseure el seu pare, de <b>75 kg</b>, a l\'altre costat, perquè el balancí quedi en equilibri?',
     ask: [{ label: 'Distància del pare', unit: 'm' }],
     solve: () => {
       const d = (30 * 2) / 75;
@@ -46,7 +47,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'p02', topic: 'palanques', level: 1, title: 'La pota de cabra',
-    text: 'Amb una pota de cabra volem arrencar un clau que fa una resistència de <b>600 N</b>. El clau és a <b>5 cm</b> del punt de suport i empenyem a <b>60 cm</b>. Quina força cal fer?',
+    fig: { type: 'lever', fulcrum: 0.09, names: { fulcrum: 'Fulcre' }, loads: [{ x: 0.01, label: '600 N', box: false }], effort: { x: 1, dir: 'down', label: 'F = ?' }, dims: [{ from: 0.01, to: 0.09, label: '5 cm' }, { from: 0.09, to: 1, label: '60 cm', row: 1 }] },
+    text: 'Amb una pota de cabra volem arrencar un clau que fa una resistència de <b>600 N</b>. La pota de cabra recolza sobre la fusta (fulcre). El clau és a <b>5 cm</b> del fulcre i empenyem el mànec a <b>60 cm</b> del fulcre. Quina força cal fer?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => {
       const F = (600 * 0.05) / 0.6;
@@ -55,7 +57,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'p03', topic: 'palanques', level: 1, title: 'El carretó',
-    text: 'Un carretó porta <b>80 kg</b> de terra. El centre de la càrrega és a <b>0,4 m</b> de l\'eix de la roda i agafem els mànecs a <b>1,4 m</b> de la roda. Quina força hem de fer per aixecar-lo?',
+    fig: { type: 'lever', fulcrum: 0.02, names: { fulcrum: 'Roda' }, loads: [{ x: 0.3, label: '80 kg' }], effort: { x: 1, dir: 'up', label: 'F = ?' }, dims: [{ from: 0.02, to: 0.3, label: '0,4 m' }, { from: 0.02, to: 1, label: '1,4 m', row: 1 }] },
+    text: 'Un carretó porta <b>80 kg</b> de terra. El centre de la càrrega és a <b>0,4 m</b> de l\'eix de la roda i agafem els mànecs a <b>1,4 m</b> de la roda. Quina força vertical cap amunt hem de fer als mànecs per aixecar-lo?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => {
       const R = P(80), F = (R * 0.4) / 1.4;
@@ -63,19 +66,21 @@ export const ACTIVITIES = [
     },
   },
   {
-    id: 'p04', topic: 'palanques', level: 1, title: 'Gènere i avantatge mecànic',
-    text: 'En una palanca, el braç de potència mesura <b>1,2 m</b> i el de resistència <b>0,3 m</b>. Calcula l\'avantatge mecànic.',
+    id: 'p04', topic: 'palanques', level: 1, title: 'Avantatge mecànic d\'una palanca',
+    text: 'En una palanca, el braç de potència (distància del fulcre a la força que fem) mesura <b>1,2 m</b> i el braç de resistència (distància del fulcre a la càrrega) <b>0,3 m</b>. Calcula l\'avantatge mecànic (AM = dF / dR).',
     ask: [{ label: 'AM', unit: '' }],
     solve: () => ({ ans: [1.2 / 0.3], steps: ['AM = dF / dR', `AM = 1,2 / 0,3 = ${N(1.2 / 0.3)}`, 'La força necessària és 4 vegades més petita que la resistència.'], mistakes: [[0.3 / 1.2, 'L\'avantatge mecànic és dF / dR, no al revés.']] }),
   },
   {
     id: 'p05', topic: 'palanques', level: 2, title: 'Les pinces',
-    text: 'Fem una força de <b>12 N</b> sobre unes pinces a <b>3 cm</b> de la unió (fulcre). Les pinces fan <b>9 cm</b> de llarg. Quina força fan les puntes sobre el pèl?',
+    fig: { type: 'lever', fulcrum: 0.02, names: { fulcrum: 'Unió' }, loads: [{ x: 1, label: 'R = ?', box: false }], effort: { x: 0.35, dir: 'down', label: '12 N' }, dims: [{ from: 0.02, to: 0.35, label: '3 cm' }, { from: 0.02, to: 1, label: '9 cm', row: 1 }] },
+    text: 'Premem unes pinces amb una força de <b>12 N</b> a <b>3 cm</b> de la unió (el fulcre). Les puntes, que agafen el pèl, són a <b>9 cm</b> de la unió. Quina força fan les puntes?',
     ask: [{ label: 'Força a la punta', unit: 'N' }],
     solve: () => ({ ans: [(12 * 3) / 9], steps: ['Palanca de 3r gènere: la potència és entre el fulcre i la resistència.', 'R · dR = F · dF → R = F · dF / dR', `R = 12 · 3 / 9 = ${N(4)} N (les unitats de distància es poden deixar en cm perquè se simplifiquen)`], mistakes: [[36, 'Revisa els braços: a la punta hi ha menys força que la que fem amb els dits.']] }),
   },
   {
     id: 'p06', topic: 'palanques', level: 2, title: 'El braç humà',
+    fig: { type: 'lever', fulcrum: 0.02, names: { fulcrum: 'Colze' }, loads: [{ x: 0.96, label: '6 kg' }], effort: { x: 0.14, dir: 'up', label: 'F = ?' }, dims: [{ from: 0.02, to: 0.14, label: '4 cm' }, { from: 0.02, to: 0.96, label: '32 cm', row: 1 }] },
     text: 'Sostenim una pesa de <b>6 kg</b> a la mà, a <b>32 cm</b> del colze. El bíceps s\'insereix a <b>4 cm</b> del colze. Quina força fa el bíceps?',
     ask: [{ label: 'Força del bíceps', unit: 'N' }],
     solve: () => {
@@ -85,7 +90,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'p07', topic: 'palanques', level: 2, title: 'Barra de 2,5 m',
-    text: 'Una barra de <b>2,5 m</b> té el fulcre a <b>0,5 m</b> d\'un extrem. En aquest extrem hi ha una càrrega de <b>200 kg</b> i empenyem a l\'altre extrem. Calcula la força i l\'avantatge mecànic.',
+    fig: { type: 'lever', fulcrum: 0.2, loads: [{ x: 0.02, label: '200 kg' }], effort: { x: 1, dir: 'down', label: 'F = ?' }, dims: [{ from: 0.02, to: 0.2, label: '0,5 m' }, { from: 0.02, to: 1, label: '2,5 m', row: 1 }] },
+    text: 'Una barra de <b>2,5 m</b> té el fulcre a <b>0,5 m</b> d\'un extrem. En aquest extrem hi ha una càrrega de <b>200 kg</b> i empenyem cap avall a l\'altre extrem. Calcula la força necessària i l\'avantatge mecànic.',
     ask: [{ label: 'Força', unit: 'N' }, { label: 'AM', unit: '' }],
     solve: () => {
       const R = P(200), F = (R * 0.5) / 2;
@@ -94,7 +100,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'p08', topic: 'palanques', level: 2, title: 'Quina barra necessito?',
-    text: 'Volem aixecar <b>120 kg</b> situats a <b>0,3 m</b> del fulcre, però només podem fer <b>300 N</b>. Quina és la longitud mínima del braç de potència?',
+    text: 'Volem aixecar <b>120 kg</b> situats a <b>0,3 m</b> del fulcre, però només podem fer <b>300 N</b>. A quina distància mínima del fulcre hem d\'empènyer (braç de potència)?',
     ask: [{ label: 'Braç de potència', unit: 'm' }],
     solve: () => {
       const R = P(120), d = (R * 0.3) / 300;
@@ -103,12 +109,13 @@ export const ACTIVITIES = [
   },
   {
     id: 'p09', topic: 'palanques', level: 2, title: 'Tallar amb tisores',
-    text: 'Fem <b>20 N</b> a les anelles d\'unes tisores, a <b>8 cm</b> del cargol. Quina força es fa sobre el cartró si el posem a <b>2 cm</b> del cargol? I si el posem a <b>6 cm</b>?',
+    text: 'Premem les anelles d\'unes tisores amb <b>20 N</b>, a <b>8 cm</b> del cargol (fulcre). Quina força fan les fulles sobre un cartró col·locat a <b>2 cm</b> del cargol? I si el col·loquem a <b>6 cm</b>?',
     ask: [{ label: 'A 2 cm', unit: 'N' }, { label: 'A 6 cm', unit: 'N' }],
     solve: () => ({ ans: [(20 * 8) / 2, (20 * 8) / 6], steps: ['R = F · dF / dR', `A 2 cm: R = 20 · 8 / 2 = ${N(80)} N`, `A 6 cm: R = 20 · 8 / 6 = ${N(160 / 6)} N`, 'Per tallar materials durs, cal posar-los a prop del cargol.'] }),
   },
   {
     id: 'p10', topic: 'palanques', level: 3, title: 'Tres persones al balancí',
+    fig: { type: 'lever', fulcrum: 0.5, names: { fulcrum: 'Centre' }, loads: [{ x: 0.13, label: '40 kg' }, { x: 0.26, label: '25 kg' }, { x: 0.86, label: '50 kg' }], dims: [{ from: 0.13, to: 0.5, label: '1,5 m' }, { from: 0.5, to: 0.86, label: 'd = ?' }, { from: 0.26, to: 0.5, label: '1 m', row: 1 }] },
     text: 'A l\'esquerra d\'un balancí hi ha una persona de <b>40 kg</b> a <b>1,5 m</b> i una altra de <b>25 kg</b> a <b>1 m</b> del centre. A quina distància a la dreta ha de seure una persona de <b>50 kg</b> perquè hi hagi equilibri?',
     ask: [{ label: 'Distància', unit: 'm' }],
     solve: () => {
@@ -118,7 +125,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'p11', topic: 'palanques', level: 3, title: 'On poso el fulcre?',
-    text: 'Tenim una barra de <b>3 m</b>. En un extrem hi ha una càrrega de <b>90 kg</b> i a l\'altre extrem fem <b>300 N</b>. A quina distància de la càrrega hem de posar el fulcre perquè hi hagi equilibri?',
+    fig: { type: 'lever', fulcrum: 0.3, loads: [{ x: 0.02, label: '90 kg' }], effort: { x: 1, dir: 'down', label: '300 N' }, dims: [{ from: 0.02, to: 0.3, label: 'x = ?' }, { from: 0.02, to: 1, label: '3 m', row: 1 }] },
+    text: 'Tenim una barra de <b>3 m</b>. En un extrem hi ha una càrrega de <b>90 kg</b> i a l\'altre extrem empenyem cap avall amb <b>300 N</b>. És una palanca de 1r gènere: el fulcre és entre tots dos. A quina distància de la càrrega hem de posar el fulcre perquè hi hagi equilibri?',
     ask: [{ label: 'Distància fulcre–càrrega', unit: 'm' }],
     solve: () => {
       const R = P(90), x = (300 * 3) / (R + 300);
@@ -136,7 +144,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'p13', topic: 'palanques', level: 3, title: 'Desplaçaments a la palanca',
-    text: 'En una palanca, dR = <b>0,5 m</b> i dF = <b>2 m</b>. Si la mà baixa <b>40 cm</b>, quants centímetres puja la càrrega? Si la càrrega pesa <b>400 N</b>, quin treball fem (ideal)?',
+    fig: { type: 'lever', fulcrum: 0.2, loads: [{ x: 0.0, label: '400 N' }], effort: { x: 1, dir: 'down', label: 'mà' }, dims: [{ from: 0.0, to: 0.2, label: '0,5 m' }, { from: 0.2, to: 1, label: '2 m', row: 1 }] },
+    text: 'En una palanca de 1r gènere, la càrrega és a <b>0,5 m</b> del fulcre i la mà a <b>2 m</b>. Si la mà baixa <b>40 cm</b>, quants centímetres puja la càrrega? Si la càrrega pesa <b>400 N</b>, quin treball fem per pujar-la (sense pèrdues)?',
     ask: [{ label: 'La càrrega puja', unit: 'cm' }, { label: 'Treball', unit: 'J' }],
     solve: () => {
       const h = 40 * (0.5 / 2);
@@ -146,31 +155,35 @@ export const ACTIVITIES = [
   // =============================================================== POLITGES
   {
     id: 'q01', topic: 'politges', level: 1, title: 'Politja fixa',
-    text: 'Pugem una galleda de <b>35 kg</b> amb una politja fixa. Quina força cal fer?',
+    fig: { type: 'pulley', config: 'fixa', R: '35 kg', F: 'F = ?' },
+    text: 'Pugem una galleda de <b>35 kg</b> amb una politja fixa, sense fregament. Quina força cal fer?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => ({ ans: [P(35)], steps: ['Politja fixa: n = 1 ramal sustentant → F = R', `F = 35 · 9,81 = ${N(P(35))} N`] }),
   },
   {
     id: 'q02', topic: 'politges', level: 1, title: 'Politja mòbil',
-    text: 'Una politja mòbil sosté una càrrega de <b>60 kg</b>. Quina força cal fer per pujar-la (ideal)?',
+    fig: { type: 'pulley', config: 'mobil', R: '60 kg', F: 'F = ?' },
+    text: 'Una politja mòbil (amb <b>2 ramals</b> que la sostenen) puja una càrrega de <b>60 kg</b>. Quina força cal fer, sense fregament?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => ({ ans: [P(60) / 2], steps: [`R = 60 · 9,81 = ${N(P(60))} N`, `Dos ramals sustentants: F = R / 2 = ${N(P(60) / 2)} N`], mistakes: [[60 / 2, 'Has dividit la massa. Primer calcula el pes en newtons (R = m · g).']] }),
   },
   {
     id: 'q03', topic: 'politges', level: 1, title: 'Polispast de 4 ramals',
+    fig: { type: 'pulley', config: 'polispast-4', R: '800 N', F: 'F = ?' },
     text: 'Amb un polispast de <b>4 ramals sustentants</b> pugem una càrrega de <b>800 N</b>. Quina força cal fer?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => ({ ans: [200], steps: ['F = R / n = 800 / 4 = 200 N'] }),
   },
   {
     id: 'q04', topic: 'politges', level: 1, title: 'Corda recollida',
-    text: 'Amb una politja mòbil volem pujar una càrrega <b>3 m</b>. Quants metres de corda hem de recollir?',
+    text: 'Amb una politja mòbil (2 ramals sustentants) volem pujar una càrrega <b>3 m</b>. Quants metres de corda hem d\'estirar?',
     ask: [{ label: 'Corda', unit: 'm' }],
     solve: () => ({ ans: [6], steps: ['s = n · h = 2 · 3 = 6 m', 'Fem la meitat de força, però durant el doble de distància.'], mistakes: [[1.5, 'Al revés: la força es divideix per n, però la corda es multiplica per n.']] }),
   },
   {
     id: 'q05', topic: 'politges', level: 2, title: 'Polispast de 6 ramals',
-    text: 'Un polispast de <b>6 ramals</b> puja <b>150 kg</b> a <b>4 m</b> d\'altura. Calcula la força i la corda recollida.',
+    fig: { type: 'pulley', config: 'polispast-6', R: '150 kg', F: 'F = ?' },
+    text: 'Un polispast de <b>6 ramals sustentants</b> puja <b>150 kg</b> a <b>4 m</b> d\'altura, sense fregament. Calcula la força que cal fer i els metres de corda que cal estirar.',
     ask: [{ label: 'Força', unit: 'N' }, { label: 'Corda', unit: 'm' }],
     solve: () => ({ ans: [P(150) / 6, 24], steps: [`R = 150 · 9,81 = ${N(P(150))} N`, `F = R / 6 = ${N(P(150) / 6)} N`, 's = 6 · 4 = 24 m'] }),
   },
@@ -185,13 +198,14 @@ export const ACTIVITIES = [
   },
   {
     id: 'q07', topic: 'politges', level: 2, title: 'Endevina el sistema',
-    text: 'Hem estirat <b>12 m</b> de corda i la càrrega ha pujat <b>3 m</b>. Quants ramals sustentants té el sistema? Si fem una força de <b>150 N</b>, quina càrrega estem pujant (ideal)?',
+    text: 'Amb un polispast, hem estirat <b>12 m</b> de corda i la càrrega ha pujat <b>3 m</b>. Quants ramals sustentants té el sistema? Si fem una força de <b>150 N</b>, quina càrrega estem pujant (ideal)?',
     ask: [{ label: 'Ramals', unit: '', int: true }, { label: 'Càrrega', unit: 'N' }],
     solve: () => ({ ans: [4, 600], steps: ['n = s / h = 12 / 3 = 4', 'R = n · F = 4 · 150 = 600 N'] }),
   },
   {
     id: 'q08', topic: 'politges', level: 3, title: 'Polispast real',
-    text: 'Un polispast de <b>4 ramals</b> té un rendiment del <b>80 %</b>. Quina força cal per pujar <b>100 kg</b>?',
+    fig: { type: 'pulley', config: 'polispast-4', R: '100 kg', F: 'F = ?' },
+    text: 'Un polispast de <b>4 ramals sustentants</b> té un rendiment del <b>80 %</b> (perd un 20 % per fregament). Quina força cal per pujar <b>100 kg</b>?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => {
       const R = P(100), F = R / (4 * 0.8);
@@ -200,6 +214,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'q09', topic: 'politges', level: 3, title: 'Calcula el rendiment',
+    fig: { type: 'pulley', config: 'polispast-3', R: '105 kg', F: '400 N' },
     text: 'Amb un polispast de <b>3 ramals</b> pugem <b>105 kg</b> i mesurem que fem una força de <b>400 N</b>. Quin és el rendiment del sistema?',
     ask: [{ label: 'Rendiment', unit: '%' }],
     solve: () => {
@@ -216,6 +231,7 @@ export const ACTIVITIES = [
   // =============================================================== PLA INCLINAT
   {
     id: 'i01', topic: 'pla', level: 1, title: 'Rampa senzilla',
+    fig: { type: 'incline', sin: 0.25, L: 'L = 4 m', h: 'h = 1 m', R: '400 N', F: 'F = ?' },
     text: 'Una rampa té <b>4 m</b> de llarg i <b>1 m</b> d\'altura. Quina força paral·lela a la rampa cal per pujar una caixa de <b>400 N</b> (sense fregament)?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => ({ ans: [100], steps: ['F · L = R · h → F = R · h / L', 'F = 400 · 1 / 4 = 100 N'], mistakes: [[1600, 'Revisa la fórmula: F = R · h / L.']] }),
@@ -228,12 +244,14 @@ export const ACTIVITIES = [
   },
   {
     id: 'i03', topic: 'pla', level: 1, title: 'Rampa de 30°',
+    fig: { type: 'incline', sin: 0.5, angle: '30°', R: '20 kg', F: 'F = ?' },
     text: 'Pugem una càrrega de <b>20 kg</b> per una rampa de <b>30°</b> sense fregament. Quina força cal?',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => ({ ans: [P(20) * 0.5], steps: [`P = 20 · 9,81 = ${N(P(20))} N`, `F = P · sin α = ${N(P(20))} · sin 30° = ${N(P(20))} · 0,5 = ${N(P(20) / 2)} N`] }),
   },
   {
     id: 'i04', topic: 'pla', level: 2, title: 'Carregar el camió',
+    fig: { type: 'incline', sin: 0.34, L: 'L = ?', h: 'h = 1,2 m', R: '90 kg', F: '300 N' },
     text: 'La plataforma d\'un camió és a <b>1,2 m</b> del terra. Hem de pujar-hi una caixa de <b>90 kg</b> i no podem fer més de <b>300 N</b>. Quina és la longitud mínima de la rampa?',
     ask: [{ label: 'Longitud', unit: 'm' }],
     solve: () => {
@@ -243,7 +261,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'i05', topic: 'pla', level: 2, title: 'Quina altura té la rampa?',
-    text: 'Per pujar <b>600 N</b> per una rampa de <b>5 m</b> fem <b>150 N</b> (sense fregament). Quina és l\'altura de la rampa i quina inclinació té?',
+    fig: { type: 'incline', sin: 0.25, L: 'L = 5 m', h: 'h = ?', angle: 'α = ?', R: '600 N', F: '150 N' },
+    text: 'Per pujar una caixa que pesa <b>600 N</b> per una rampa de <b>5 m</b> de llarg, cal fer una força de <b>150 N</b> paral·lela a la rampa (sense fregament). Quina altura té la rampa? Quin angle forma amb el terra?',
     ask: [{ label: 'Altura', unit: 'm' }, { label: 'Angle', unit: '°' }],
     solve: () => {
       const h = (150 * 5) / 600, a = (Math.asin(h / 5) * 180) / Math.PI;
@@ -252,7 +271,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'i06', topic: 'pla', level: 2, title: 'Pendent en tant per cent',
-    text: 'Una rampa té una pendent del <b>8 %</b> (puja 8 cm per cada metre de recorregut horitzontal). Si ha de salvar un desnivell de <b>0,48 m</b>, quina distància horitzontal ocupa? Quina longitud té la rampa?',
+    text: 'Una rampa té una pendent del <b>8 %</b>: puja 8 cm per cada metre que avancem en horitzontal. Ha de salvar un desnivell (altura) de <b>0,48 m</b>. Quants metres ocupa en horitzontal? Quina longitud té la superfície de la rampa?',
     ask: [{ label: 'Base horitzontal', unit: 'm' }, { label: 'Longitud', unit: 'm' }],
     solve: () => {
       const b = 0.48 / 0.08, L = Math.sqrt(b * b + 0.48 * 0.48);
@@ -261,7 +280,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'i07', topic: 'pla', level: 3, title: 'Rampa amb fregament',
-    text: 'Pugem <b>40 kg</b> per una rampa de <b>25°</b> a velocitat constant. El coeficient de fregament cinètic és <b>μ = 0,3</b>. Quina força paral·lela cal?',
+    fig: { type: 'incline', sin: 0.42, angle: '25°', R: '40 kg', F: 'F = ?', extra: 'μ = 0,3' },
+    text: 'Pugem una caixa de <b>40 kg</b> per una rampa de <b>25°</b> a velocitat constant. Hi ha fregament, amb coeficient <b>μ = 0,3</b>. Quina força paral·lela a la rampa cal fer? (F = P · sin α + μ · P · cos α)',
     ask: [{ label: 'Força', unit: 'N' }],
     solve: () => {
       const Pw = P(40), a = rad(25), Fp = Pw * Math.sin(a), Nn = Pw * Math.cos(a), F = Fp + 0.3 * Nn;
@@ -270,6 +290,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'i08', topic: 'pla', level: 3, title: 'Rendiment d\'una rampa',
+    fig: { type: 'incline', sin: 0.25, L: 'L = 6 m', h: 'h = 1,5 m', R: '50 kg', F: '160 N' },
     text: 'Pugem <b>50 kg</b> a <b>1,5 m</b> d\'altura empenyent amb <b>160 N</b> al llarg d\'una rampa de <b>6 m</b>. Calcula el treball útil, el treball fet i el rendiment.',
     ask: [{ label: 'Treball útil', unit: 'J' }, { label: 'Treball fet', unit: 'J' }, { label: 'Rendiment', unit: '%' }],
     solve: () => {
@@ -279,6 +300,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'i09', topic: 'pla', level: 3, title: 'Components del pes',
+    fig: { type: 'incline', sin: 0.57, angle: '35°', R: '30 kg' },
     text: 'Un bloc de <b>30 kg</b> és sobre una rampa de <b>35°</b>. Calcula la component del pes paral·lela a la rampa i la força normal.',
     ask: [{ label: 'P∥', unit: 'N' }, { label: 'N', unit: 'N' }],
     solve: () => {
@@ -319,7 +341,7 @@ export const ACTIVITIES = [
   },
   {
     id: 't06', topic: 'treball', level: 2, title: 'Vertical o rampa?',
-    text: 'Volem pujar <b>50 kg</b> a <b>1 m</b> d\'altura. Calcula la força si l\'aixequem verticalment i si fem servir una rampa de <b>4 m</b> (ideal). Calcula també el treball (és el mateix en tots dos casos).',
+    text: 'Volem pujar <b>50 kg</b> a <b>1 m</b> d\'altura. Calcula la força si l\'aixequem verticalment i si l\'empenyem per una rampa de <b>4 m</b> (sense fregament). Calcula també el treball, que és el mateix en tots dos casos.',
     ask: [{ label: 'F vertical', unit: 'N' }, { label: 'F rampa', unit: 'N' }, { label: 'Treball', unit: 'J' }],
     solve: () => ({ ans: [P(50), P(50) / 4, P(50)], steps: [`F vertical = P = ${N(P(50))} N`, `F rampa = P · h / L = ${N(P(50))} · 1 / 4 = ${N(P(50) / 4)} N`, `Treball: ${N(P(50))} · 1 = ${N(P(50) / 4)} · 4 = ${N(P(50))} J`] }),
   },
@@ -350,7 +372,7 @@ export const ACTIVITIES = [
   // =============================================================== COMBINATS
   {
     id: 'c01', topic: 'combinats', level: 2, title: 'Carretó i rampa',
-    text: 'Un carretó porta <b>60 kg</b> a <b>0,5 m</b> de la roda i agafem els mànecs a <b>1,5 m</b>. (a) Quina força fem per aixecar els mànecs? (b) Després pugem la càrrega a un camió de <b>0,8 m</b> amb una rampa de <b>4 m</b>: quina força cal empènyer (ideal)?',
+    text: 'Un carretó porta <b>60 kg</b> a <b>0,5 m</b> de la roda i agafem els mànecs a <b>1,5 m</b> de la roda. (a) Quina força cap amunt fem per aixecar els mànecs? (b) Després pugem els 60 kg a un camió, a <b>0,8 m</b> d\'altura, per una rampa de <b>4 m</b>: quina força paral·lela a la rampa cal fer (sense fregament)?',
     ask: [{ label: '(a) Força mànecs', unit: 'N' }, { label: '(b) Força rampa', unit: 'N' }],
     solve: () => {
       const R = P(60);
@@ -368,13 +390,14 @@ export const ACTIVITIES = [
   },
   {
     id: 'c03', topic: 'combinats', level: 2, title: 'Rescat a la muntanya',
-    text: 'Un equip de rescat puja una persona de <b>80 kg</b> amb un polispast de <b>3 ramals</b>. Disposen de <b>30 m</b> de corda per estirar. Quina força fan (ideal) i quina altura màxima poden pujar-la?',
+    fig: { type: 'pulley', config: 'polispast-3', R: '80 kg', F: 'F = ?' },
+    text: 'Un equip de rescat puja una persona de <b>80 kg</b> amb un polispast de <b>3 ramals sustentants</b>. Poden estirar com a màxim <b>30 m</b> de corda. Quina força fan (sense fregament) i quina altura màxima poden pujar la persona?',
     ask: [{ label: 'Força', unit: 'N' }, { label: 'Altura màxima', unit: 'm' }],
     solve: () => ({ ans: [P(80) / 3, 10], steps: [`F = 80 · 9,81 / 3 = ${N(P(80) / 3)} N`, 'h = s / n = 30 / 3 = 10 m'] }),
   },
   {
     id: 'c04', topic: 'combinats', level: 3, title: 'Què costa menys?',
-    text: 'Hem de pujar <b>120 kg</b> a <b>1,5 m</b>. Opció A: una politja mòbil. Opció B: una rampa de <b>6 m</b>. Calcula la força de cada opció (ideal) i la distància que recorre la nostra força en cada cas.',
+    text: 'Hem de pujar <b>120 kg</b> a <b>1,5 m</b> d\'altura. Opció A: una politja mòbil (2 ramals). Opció B: una rampa de <b>6 m</b>. Sense fregament, calcula la força de cada opció i quants metres hem d\'estirar o empènyer en cada cas.',
     ask: [{ label: 'F politja', unit: 'N' }, { label: 'F rampa', unit: 'N' }, { label: 'Corda (A)', unit: 'm' }, { label: 'Recorregut (B)', unit: 'm' }],
     solve: () => {
       const R = P(120);
@@ -383,7 +406,8 @@ export const ACTIVITIES = [
   },
   {
     id: 'c05', topic: 'combinats', level: 3, title: 'Moure una pedra',
-    text: 'Volem aixecar una pedra de <b>300 kg</b> amb una barra de <b>2 m</b>. (a) Si el fulcre és a <b>0,25 m</b> de la pedra, quina força cal? (b) Si només podem fer <b>350 N</b>, a quina distància màxima de la pedra pot estar el fulcre?',
+    fig: { type: 'lever', fulcrum: 0.125, loads: [{ x: 0.02, label: '300 kg' }], effort: { x: 1, dir: 'down', label: 'F' }, dims: [{ from: 0.02, to: 0.125, label: '0,25 m' }, { from: 0.02, to: 1, label: '2 m', row: 1 }] },
+    text: 'Volem aixecar una pedra de <b>300 kg</b> amb una barra de <b>2 m</b>: la pedra és en un extrem i empenyem a l\'altre. (a) Si el fulcre és a <b>0,25 m</b> de la pedra, quina força cal? (b) Si només podem fer <b>350 N</b>, a quina distància màxima de la pedra ha d\'estar el fulcre?',
     ask: [{ label: '(a) Força', unit: 'N' }, { label: '(b) Distància', unit: 'm' }],
     solve: () => {
       const R = P(300), F = (R * 0.25) / 1.75, x = (350 * 2) / (R + 350);
@@ -392,13 +416,13 @@ export const ACTIVITIES = [
   },
   {
     id: 'c06', topic: 'combinats', level: 3, title: 'Ascensor amb contrapès',
-    text: 'La cabina d\'un ascensor (amb passatgers) té <b>650 kg</b>. Penja d\'un cable que passa per una politja fixa i a l\'altre extrem hi ha un contrapès de <b>600 kg</b>. Quina força ha de fer el motor per pujar la cabina a velocitat constant (ideal)?',
+    text: 'La cabina d\'un ascensor, amb els passatgers, té <b>650 kg</b>. Penja d\'un cable que passa per una politja fixa a dalt de tot; a l\'altre extrem del cable hi ha un contrapès de <b>600 kg</b>. El motor fa girar la politja. Quina força ha de fer per pujar la cabina a velocitat constant (sense fregament)?',
     ask: [{ label: 'Força del motor', unit: 'N' }],
     solve: () => ({ ans: [P(650) - P(600)], steps: ['El contrapès compensa gran part del pes de la cabina.', `F = (650 − 600) · 9,81 = ${N(P(50))} N`, `Sense contrapès caldrien ${N(P(650))} N: 13 vegades més.`] }),
   },
   {
     id: 'c07', topic: 'combinats', level: 2, title: 'Palanca + politja',
-    text: 'Amb una politja mòbil (2 ramals) pugem una càrrega de <b>400 N</b>. L\'extrem lliure de la corda s\'estira amb una palanca de 1r gènere amb dR = <b>0,2 m</b> i dF = <b>0,8 m</b>. Quina força fem a la palanca (ideal)?',
+    text: 'Pugem una càrrega de <b>400 N</b> amb una politja mòbil (2 ramals sustentants). L\'extrem lliure de la corda està lligat a una palanca de 1r gènere, a <b>0,2 m</b> del fulcre. Nosaltres empenyem l\'altre extrem de la palanca, a <b>0,8 m</b> del fulcre. Quina força hem de fer (sense fregament)?',
     ask: [{ label: 'Força a la palanca', unit: 'N' }],
     solve: () => ({ ans: [(400 / 2) * (0.2 / 0.8)], steps: ['Corda: T = 400 / 2 = 200 N', 'Palanca: F = T · dR / dF = 200 · 0,2 / 0,8 = 50 N', 'Avantatge mecànic total: 2 · 4 = 8 → 400 / 8 = 50 N'] }),
   },

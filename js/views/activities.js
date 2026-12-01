@@ -3,6 +3,7 @@ import { h, icon, toast } from '../ui/dom.js';
 import { ACTIVITIES, TOPICS, LEVELS } from '../data/activities.js';
 import { fmt } from '../physics/units.js';
 import { store, save, markVisited } from '../state.js';
+import { renderFigure } from '../ui/figures.js';
 
 const G = 9.81;
 const st = () => (store.progress.activities ||= {});
@@ -142,6 +143,7 @@ function card(a, num, onChange) {
 
   function build() {
     body.append(h('p', { class: 'act-text', html: a.text }));
+    if (a.fig) body.append(h('div', { class: `act-fig fig-${a.fig.type}`, html: renderFigure(a.fig) }));
     if (a.type === 'classify') return buildClassify();
     if (a.type === 'choice') return buildChoice();
     const sol = a.solve();
@@ -151,9 +153,10 @@ function card(a, num, onChange) {
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
       return { q, inp, fb, el: h('div', { class: 'act-field' }, h('label', {}, h('span', {}, q.label), h('span', { class: 'act-in' }, inp, q.unit ? h('span', { class: 'unit' }, q.unit) : null)), fb) };
     });
-    const solBox = h('div', { class: 'act-sol', hidden: true }, h('b', {}, 'Resolució'), h('ol', {}, sol.steps.map((s) => h('li', {}, s))),
+    // Només es mostra el valor final (sense el procediment) per evitar que es copiï.
+    const solBox = h('div', { class: 'act-sol', hidden: true },
       h('p', { class: 'act-final' }, 'Resultat: ', a.ask.map((q, i) => `${q.label} = ${fmt(sol.ans[i], q.int ? 0 : 2)}${q.unit ? ' ' + q.unit : ''}`).join(' · ')));
-    const solBtn = h('button', { class: 'btn small ghost', disabled: !r.tried, onclick: () => { solBox.hidden = !solBox.hidden; solBtn.lastChild.textContent = solBox.hidden ? 'Mostra la resolució' : 'Amaga la resolució'; } }, icon('book'), h('span', {}, 'Mostra la resolució'));
+    const solBtn = h('button', { class: 'btn small ghost', disabled: !r.tried, onclick: () => { solBox.hidden = !solBox.hidden; solBtn.lastChild.textContent = solBox.hidden ? 'Mostra el resultat' : 'Amaga el resultat'; } }, icon('book'), h('span', {}, 'Mostra el resultat'));
     const checkBtn = h('button', { class: 'btn primary small', onclick: check }, 'Comprova');
     const summary = h('div', { class: 'act-summary', 'aria-live': 'polite' });
     body.append(h('div', { class: 'act-fields' }, fields.map((f) => f.el)), h('div', { class: 'row act-actions' }, checkBtn, solBtn), summary, solBox,
@@ -212,7 +215,10 @@ function card(a, num, onChange) {
       r.tried = true;
       if (ok === cells.length) markOk(); else save();
     } }, 'Comprova');
-    body.append(h('div', { class: a.items[0].src ? 'cls-grid' : 'cls-grid compact' }, cells.map((c) => c.el)), h('div', { class: 'row act-actions' }, checkBtn), summary);
+    // Ordre barrejat cada vegada (les respostes es desen per element, no per posició)
+    const order = cells.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    body.append(h('div', { class: a.items[0].src ? 'cls-grid' : 'cls-grid compact' }, order.map((i) => cells[i].el)), h('div', { class: 'row act-actions' }, checkBtn), summary);
   }
 
   function buildChoice() {
