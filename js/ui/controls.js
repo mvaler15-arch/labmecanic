@@ -7,24 +7,44 @@ let uid = 0;
 export function slider({ label, min, max, step = 1, value, unit = '', color, decimals, format, oninput, swatch, help }) {
   const id = `sl-${++uid}`;
   const dec = decimals ?? (step < 1 ? (String(step).split('.')[1]?.length || 2) : 0);
-  const out = h('output', { for: id });
+  // Si no hi ha format personalitzat, el valor es pot escriure amb el teclat (més precís que la barra)
+  const typed = !format;
+  const out = typed
+    ? h('input', { type: 'text', class: 'num-input', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `${label} (${unit || 'valor'})` })
+    : h('output', { for: id });
   const input = h('input', {
     type: 'range', id, min, max, step, value,
     'aria-describedby': help ? `${id}-help` : null,
   });
   if (color) input.style.setProperty('--fill', color);
-  const show = (v) => {
-    out.textContent = format ? format(v) : `${fmt(v, dec)}${unit ? ' ' + unit : ''}`;
-    const p = ((v - min) / (max - min)) * 100;
+  const show = (v, fromTyping = false) => {
+    const txt = format ? format(v) : `${fmt(v, dec)}${unit ? ' ' + unit : ''}`;
+    if (typed) { if (!fromTyping && document.activeElement !== out) out.value = String(Number(v.toFixed(Math.max(dec, 2)))).replace('.', ','); }
+    else out.textContent = txt;
+    const p = ((Math.min(max, Math.max(min, v)) - min) / (max - min)) * 100;
     input.style.setProperty('--p', `${p}%`);
-    input.setAttribute('aria-valuetext', out.textContent);
+    input.setAttribute('aria-valuetext', txt);
   };
   show(+value);
   input.addEventListener('input', () => { const v = +input.value; show(v); oninput?.(v); });
+  if (typed) {
+    const commit = (final) => {
+      const raw = parseFloat(String(out.value).replace(',', '.'));
+      if (!Number.isFinite(raw)) { if (final) show(+input.value); return; }
+      const v = Math.min(max, Math.max(min, raw));
+      input.value = v; // la barra s'arrodoneix al seu pas, però el valor escrit es respecta
+      show(v, !final);
+      if (final) out.value = String(v).replace('.', ',');
+      oninput?.(v);
+    };
+    out.addEventListener('input', () => commit(false));
+    out.addEventListener('change', () => commit(true));
+    out.addEventListener('keydown', (e) => { if (e.key === 'Enter') { commit(true); out.blur(); } });
+  }
   const el = h('div', { class: 'field' },
     h('div', { class: 'field-head' },
       h('label', { for: id }, swatch ? h('span', { class: 'sw', style: { background: swatch } }) : null, label),
-      out),
+      typed ? h('span', { class: 'num-wrap' }, out, unit ? h('span', { class: 'num-unit' }, unit) : null) : out),
     input,
     help ? h('div', { id: `${id}-help`, class: 'sr-only' }, help) : null,
   );

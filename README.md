@@ -29,7 +29,7 @@ No basta con abrir `index.html` con doble clic: los módulos ES necesitan un ser
 node --test tests/physics.test.mjs   # o: npm test  (Node 18 o superior)
 ```
 
-18 pruebas, incluidos los 8 casos de referencia del encargo (palanca 25 N, polea fija 100 N, móvil 50 N, polipasto de 4 ramales 25 N, plano 5 m / 1 m → 20 N, trabajo 100 J, plano de 30° → 50 N, equilibrio estático).
+20 pruebas (motor físico y banco de actividades), incluidos los 8 casos de referencia del encargo (palanca 25 N, polea fija 100 N, móvil 50 N, polipasto de 4 ramales 25 N, plano 5 m / 1 m → 20 N, trabajo 100 J, plano de 30° → 50 N, equilibrio estático).
 
 ## Estructura
 
@@ -43,8 +43,8 @@ js/state.js             Preferencias y progreso (solo localStorage)
 js/physics/             Motor físico independiente (SI, g = 9,81)
   lever.js  pulley.js  incline.js  units.js
 js/scenes/              Simulaciones SVG (usan el motor, no calculan nada por su cuenta)
-js/views/               Pantallas (inicio, módulos, demostraciones, formulario, guía…)
-js/data/                Contenido educativo separado de la interfaz (demostraciones, fórmulas)
+js/views/               Pantallas (inicio, módulos, actividades, demostraciones, formulario…)
+js/data/                Contenido educativo separado de la interfaz (actividades, demostraciones, fórmulas)
 js/ui/                  Utilidades DOM/SVG y controles reutilizables
 tests/physics.test.mjs  Pruebas unitarias
 tools/build-sw.mjs      Regenera la lista de caché del service worker
@@ -63,15 +63,16 @@ Para añadir un módulo nuevo (rueda y eje, engranajes…): motor en `js/physics
 - 5 preguntas de predicción («prediu i comprova»).
 - 15 demostraciones guiadas generadas con las simulaciones (reproducir, pausar y manipular, pasos, velocidad, etiquetas, pantalla completa, teclado).
 - Formulario con 9 fórmulas, condiciones de uso, ejemplo y calculadora que despeja la variable elegida.
-- Guía del profesorado con 4 sesiones de 55 minutos, enlaces que comparten una configuración exacta, progreso local con insignias, PWA sin conexión.
+- **51 actividades** (`js/data/activities.js`) en tres niveles: 47 problemas de cálculo con corrección automática, retroalimentación sobre el error (masa/peso, unidades, brazos invertidos…) y resolución paso a paso; clasificación de palancas con 9 fotografías reales de Wikimedia Commons (se cargan desde Commons, por lo que necesitan conexión); clasificación de máquinas y preguntas de conceptos. Cada actividad se puede marcar como hecha (se marca sola al acertarla) y queda guardada en el navegador; se puede descargar y recuperar una copia del progreso.
+- Todos los controles deslizantes permiten escribir el valor exacto con el teclado.
+- Enlaces que comparten una configuración exacta, progreso local con insignias, PWA sin conexión.
 
 ### Pendiente (fases siguientes)
 - Ilustraciones detalladas de objetos reales (tijeras, carretilla…) con esquema superpuesto y galería de 25 máquinas del entorno.
 - Comparadores lado a lado (de palancas, de sistemas de poleas y de rampas).
 - Constructor libre de sistemas de poleas.
-- Banco de 60 ejercicios autocorregibles con variantes numéricas y 18 retos de ingeniería.
+- Variantes numéricas aleatorias de los ejercicios y retos de ingeniería sobre la simulación.
 - Cuaderno de laboratorio con tablas, gráficos y exportación a PDF.
-- Modo profesor ampliado (selección de contenidos, fichas imprimibles con soluciones).
 
 ## Privacidad
 Sin cuentas, sin analítica y sin servidores externos. Las preferencias y el progreso se guardan solo en el navegador de cada dispositivo.

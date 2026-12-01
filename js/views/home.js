@@ -83,10 +83,10 @@ function heroFig() {
 }
 
 const TILES = [
+  ['#/activitats', 'flask', 'Activitats', '51 problemes i reptes autocorregibles'],
   ['#/demostracions', 'presentation', 'Demostracions', 'Escenes guiades per a la pissarra digital'],
   ['#/formulari', 'sigma', 'Formulari', 'Fórmules amb calculadora interactiva'],
   ['#/progres', 'chart', 'El meu progrés', 'Què has explorat i què cal repassar'],
-  ['#/professorat', 'teacher', 'Guia del professorat', 'Sessions de 55 minuts i mode presentació'],
   ['#/ajustos', 'gear', 'Accessibilitat', 'Mida del text, contrast i moviment'],
 ];
 
@@ -99,6 +99,7 @@ export function homeView(main) {
         h('p', {}, 'Manipula palanques, politges i rampes. Prediu què passarà, comprova-ho amb la simulació i descobreix per què una força petita pot moure una càrrega gran.'),
         h('div', { class: 'hero-actions' },
           h('a', { class: 'btn primary', href: '#/palanques/laboratori' }, icon('flask'), 'Comença a experimentar'),
+          h('a', { class: 'btn', href: '#/activitats' }, icon('sigma'), 'Activitats'),
           h('a', { class: 'btn', href: '#/demostracions' }, icon('presentation'), 'Demostracions'))),
       h('div', { class: 'hero-figure', html: heroFig() })),
 

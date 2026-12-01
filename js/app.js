@@ -11,7 +11,8 @@ import { pulleyModule } from './views/pulley.js';
 import { inclineModule } from './views/incline.js';
 import { demosView } from './views/demos.js';
 import { formulariView } from './views/formulari.js';
-import { guideView, settingsView, progressView } from './views/pages.js';
+import { settingsView, progressView } from './views/pages.js';
+import { activitiesView } from './views/activities.js';
 
 applySettings();
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', applySettings);
@@ -21,9 +22,9 @@ const NAV = [
   ['palanques', 'Palanques'],
   ['politges', 'Politges'],
   ['pla', 'Pla inclinat'],
+  ['activitats', 'Activitats'],
   ['demostracions', 'Demostracions'],
   ['formulari', 'Formulari'],
-  ['professorat', 'Professorat'],
 ];
 
 const LEVELS = [['visual', 'Visual'], ['eso', 'ESO'], ['avancat', 'Avançat']];
@@ -84,7 +85,7 @@ function route(force = false) {
   clear(main);
   const [first, second] = parts;
   document.querySelectorAll('.main-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.route === (first || '') ? 'page' : 'false'));
-  const titles = { palanques: 'Palanques', politges: 'Politges', pla: 'Pla inclinat', demostracions: 'Demostracions', formulari: 'Formulari', professorat: 'Guia del professorat', ajustos: 'Ajustos', progres: 'Progrés' };
+  const titles = { palanques: 'Palanques', politges: 'Politges', pla: 'Pla inclinat', demostracions: 'Demostracions', formulari: 'Formulari', activitats: 'Activitats', ajustos: 'Ajustos', progres: 'Progrés' };
   document.title = first ? `${titles[first] || 'LabMecànic'} · LabMecànic` : 'LabMecànic — Laboratori de màquines simples';
   let r;
   switch (first) {
@@ -94,7 +95,7 @@ function route(force = false) {
     case 'pla': r = inclineModule(main, second, query); break;
     case 'demostracions': r = demosView(main, second); break;
     case 'formulari': r = formulariView(main); break;
-    case 'professorat': r = guideView(main); break;
+    case 'activitats': r = activitiesView(main); break;
     case 'ajustos': r = settingsView(main); break;
     case 'progres': r = progressView(main); break;
     default:

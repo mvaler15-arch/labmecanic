@@ -136,3 +136,39 @@ test('Balancí: dues masses en equilibri (m1·d1 = m2·d2) sense potència', () 
   const r2 = analyzeLever({ fulcrum: 2, loads: [{ x: 0.5, m: 40 }, { x: 3.5, m: 50 }], effort: { x: 2, F: 0, dir: 1 } });
   assert.equal(r2.state, 'desequilibri');
 });
+
+// ---------------------------------------------------------------- Banc d'activitats
+import { ACTIVITIES } from '../js/data/activities.js';
+
+test('Activitats: identificadors únics i solucions vàlides', () => {
+  const ids = new Set();
+  for (const a of ACTIVITIES) {
+    assert.ok(!ids.has(a.id), `id repetit ${a.id}`); ids.add(a.id);
+    if (!a.type) {
+      const s = a.solve();
+      assert.equal(s.ans.length, a.ask.length, a.id);
+      s.ans.forEach((v, i) => {
+        assert.ok(Number.isFinite(v) && v >= 0, `${a.id}: resposta no vàlida`);
+        if (a.ask[i].int) assert.ok(Number.isInteger(v), `${a.id}: ha de ser enter`);
+      });
+      assert.ok(s.steps.length > 0 && s.steps.every((t) => !/NaN|undefined|Infinity/.test(t)), `${a.id}: passos`);
+    } else if (a.type === 'classify') {
+      a.items.forEach((it) => assert.ok(it.cat >= 0 && it.cat < a.cats.length, `${a.id}: ${it.name}`));
+    } else {
+      a.questions.forEach((q) => assert.ok(q.ok >= 0 && q.ok < q.opts.length));
+    }
+  }
+  assert.ok(ACTIVITIES.length >= 50);
+});
+
+test('Activitats: valors de referència', () => {
+  const get = (id) => ACTIVITIES.find((a) => a.id === id).solve().ans;
+  close(get('p01')[0], 0.8, 1e-9);
+  close(get('p02')[0], 50, 1e-9);
+  close(get('q03')[0], 200, 1e-9);
+  close(get('i01')[0], 100, 1e-9);
+  close(get('t04')[0], 75, 1e-9);
+  assert.equal(get('q06')[0], 4);
+  close(get('c07')[0], 50, 1e-9);
+  close(get('i03')[0], 98.1, 1e-9);
+});

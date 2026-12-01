@@ -19,6 +19,7 @@ const DEFAULTS = {
     demos: {},            // id demo -> completada
     predictions: {},      // id predicció -> {ok}
     experiments: 0,
+    activities: {},       // id activitat -> {done, ok, ans}
   },
 };
 

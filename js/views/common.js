@@ -10,7 +10,7 @@ export function moduleHead(title, base, tabs, current, iconSvg) {
         tabs.map((t) => h('a', { href: `#/${base}/${t.id}`, 'aria-current': t.id === current ? 'page' : null }, t.label)))));
 }
 
-/** Pantalla completa (mode presentació del professorat). */
+/** Pantalla completa (mode presentació). */
 export function toggleFullscreen() {
   const body = document.body;
   if (!document.fullscreenElement) {
