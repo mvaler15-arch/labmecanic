@@ -1,0 +1,11 @@
+{
+  "name": "labmecanic",
+  "version": "1.0.0",
+  "description": "LabMecànic — Laboratori interactiu de màquines simples",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/physics.test.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}
